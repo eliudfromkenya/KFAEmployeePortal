@@ -74,6 +74,10 @@ builder.Services.AddAntiforgery(options =>
     options.HeaderName = "X-CSRF-TOKEN";
 });
 
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+});
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(PolicyNames.CanViewEmployees, p => p.RequireRole(RoleNames.Employee, RoleNames.Supervisor, RoleNames.HROfficer, RoleNames.HRManager, RoleNames.PayrollOfficer, RoleNames.Auditor, RoleNames.Administrator, RoleNames.Executive));
@@ -141,6 +145,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseResponseCompression();
 
 app.Use(async (context, next) =>
 {

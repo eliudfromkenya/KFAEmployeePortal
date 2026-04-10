@@ -34,17 +34,17 @@
 }
 
 .accent-blue {
-  --accent-400: #38bdf8;
-  --accent-500: #0ea5e9;
-  --accent-600: #0284c7;
-  --accent-700: #0369a1;
+  --accent-400: #87ceeb;
+  --accent-500: #6495ed;
+  --accent-600: #4169e1;
+  --accent-700: #27408b;
 }
 
 .accent-green {
-  --accent-400: #86efac;
-  --accent-500: #22c55e;
-  --accent-600: #16a34a;
-  --accent-700: #15803d;
+  --accent-400: #90ee90;
+  --accent-500: #7fbf7f;
+  --accent-600: #6b8e23;
+  --accent-700: #556b2f;
 }
 
 .accent-purple {
@@ -71,11 +71,11 @@
 }
 
 .kfa-accent-swatch-blue {
-  background: linear-gradient(90deg, #38bdf8, #0369a1);
+  background: linear-gradient(90deg, #87ceeb, #4169e1);
 }
 
 .kfa-accent-swatch-green {
-  background: linear-gradient(90deg, #86efac, #15803d);
+  background: linear-gradient(90deg, #90ee90, #556b2f);
 }
 
 .kfa-accent-swatch-purple {
@@ -84,5 +84,12 @@
 
 .kfa-accent-swatch-red {
   background: linear-gradient(90deg, #fca5a5, #b91c1c);
+}
+
+/* Optional light-mode surface variant: Smokewhite */
+.theme-smokewhite {
+  --color-bg: #f5f5f5;
+  --color-surface: #f5f5f5;
+  --color-surface-2: #ededed;
 }
 

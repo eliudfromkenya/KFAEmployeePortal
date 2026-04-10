@@ -13,8 +13,19 @@
     <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 space-y-6">
         <div>
             <div class="text-sm font-medium">Theme</div>
-            <div class="mt-3 flex flex-wrap gap-2">
-                <button id="kfa-theme-toggle-settings" type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Toggle light/dark</button>
+            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button id="kfa-theme-toggle-settings" type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
+                    <span>Toggle Light/Dark</span>
+                    <span class="text-[color:var(--accent-600)]">Switch</span>
+                </button>
+                <button type="button" data-kfa-surface="smokewhite" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
+                    <span>Smokewhite Surfaces</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg, #ffffff, #f5f5f5)"></span>
+                </button>
+                <button type="button" data-kfa-surface="default" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
+                    <span>Default Surfaces</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg, #ffffff, #f8f9fa)"></span>
+                </button>
             </div>
         </div>
 
