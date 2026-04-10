@@ -28,9 +28,9 @@ public sealed class Employee : BaseEntity
         PayrollNo = payrollNo;
         FullName = fullName;
         NationalId = nationalId;
-        KRAPin = kraPin;
-        NSSFNo = nssfNo;
-        NHIFNo = nhifNo;
+        KraPin = kraPin;
+        NssfNo = nssfNo;
+        NhifNo = nhifNo;
         Email = email;
         Phone = phone;
         OrganizationUnitId = organizationUnitId;
@@ -40,9 +40,9 @@ public sealed class Employee : BaseEntity
     public string PayrollNo { get; private set; }
     public string FullName { get; private set; }
     public string? NationalId { get; private set; }
-    public string? KRAPin { get; private set; }
-    public string? NSSFNo { get; private set; }
-    public string? NHIFNo { get; private set; }
+    public string? KraPin { get; private set; }
+    public string? NssfNo { get; private set; }
+    public string? NhifNo { get; private set; }
     public string? Email { get; private set; }
     public string? Phone { get; private set; }
     public Guid? OrganizationUnitId { get; private set; }

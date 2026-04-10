@@ -1,0 +1,47 @@
+@page
+@model KFAEmployeePortal.Pages.Workflows.Cases.CreateModel
+@{
+    ViewData["Title"] = "New case";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">New case</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Create a disciplinary/compliance case with confidentiality controls.</div>
+        </div>
+        <a asp-page="/Workflows/Cases/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div asp-validation-summary="ModelOnly" class="text-sm text-[color:var(--danger-500)]"></div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Employee</label>
+                <select asp-for="Input.EmployeeId" asp-items="Model.EmployeeOptions" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Case type</label>
+                <input asp-for="Input.CaseType" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Confidentiality</label>
+                <select asp-for="Input.ConfidentialityLevel" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm">
+                    <option value="Internal">Internal</option>
+                    <option value="HR-Confidential">HR-Confidential</option>
+                    <option value="Restricted">Restricted</option>
+                </select>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Summary</label>
+                <textarea asp-for="Input.Summary" rows="5" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Create</button>
+        </div>
+    </form>
+</div>
+

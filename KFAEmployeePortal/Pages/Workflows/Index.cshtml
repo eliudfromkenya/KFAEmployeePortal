@@ -1,0 +1,43 @@
+@page
+@{
+    ViewData["Title"] = "Workflows";
+}
+
+<div class="space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Workflows</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Submit requests and review approvals.</div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a asp-page="/Workflows/Leave/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Leave</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Apply and approvals</div>
+        </a>
+        <a asp-page="/Workflows/Attendance/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Attendance</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Submit exceptions and approvals</div>
+        </a>
+        <a asp-page="/Workflows/Contracts/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Contracts</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Contract register and expiries</div>
+        </a>
+        <a asp-page="/Workflows/Training/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Training</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Requests and approvals</div>
+        </a>
+        <a asp-page="/Workflows/Transfers/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Transfers</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Movement requests</div>
+        </a>
+        <a asp-page="/Workflows/Exit/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Exit</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Exit requests and approvals</div>
+        </a>
+        <a asp-page="/Workflows/Cases/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Cases</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Disciplinary and compliance cases</div>
+        </a>
+    </div>
+</div>
+

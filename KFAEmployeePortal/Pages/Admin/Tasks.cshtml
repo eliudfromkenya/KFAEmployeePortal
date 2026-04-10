@@ -1,0 +1,81 @@
+@page
+@model KFAEmployeePortal.Pages.Admin.TasksModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<div class="space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Tasks</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Assign tasks to users and update statuses.</div>
+        </div>
+        <a asp-page="/Admin/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Assign</div>
+        <div asp-validation-summary="ModelOnly" class="mt-3 text-sm text-[color:var(--danger-500)]"></div>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-medium">Username</label>
+                <input asp-for="Input.UserName" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Due date</label>
+                <input asp-for="Input.DueDate" type="date" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Title</label>
+                <input asp-for="Input.Title" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Description</label>
+                <textarea asp-for="Input.Description" rows="4" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></textarea>
+            </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Create</button>
+        </div>
+    </form>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Recent</div>
+        <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="text-left text-xs uppercase tracking-wide text-[color:var(--color-text-muted)]">
+                    <tr>
+                        <th class="py-2 pr-4">Title</th>
+                        <th class="py-2 pr-4">Owner</th>
+                        <th class="py-2 pr-4">Due</th>
+                        <th class="py-2 pr-4">Status</th>
+                        <th class="py-2">Update</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[color:var(--color-border)]">
+                    @foreach (var t in Model.All)
+                    {
+                        <tr>
+                            <td class="py-3 pr-4">@t.Title</td>
+                            <td class="py-3 pr-4">@t.OwnerUserName</td>
+                            <td class="py-3 pr-4">@(t.DueDate.HasValue ? t.DueDate.Value.ToString() : "-")</td>
+                            <td class="py-3 pr-4">@t.Status</td>
+                            <td class="py-3">
+                                <form method="post" class="flex flex-wrap gap-2">
+                                    <input type="hidden" name="id" value="@t.Id" />
+                                    <button type="submit" formaction="?handler=InProgress" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-xs hover:bg-[color:var(--color-surface-2)]">In progress</button>
+                                    <button type="submit" formaction="?handler=Done" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-3 py-2 text-xs font-medium text-white hover:bg-[color:var(--accent-700)]">Done</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!Model.All.Any())
+            {
+                <div class="mt-3 text-sm text-[color:var(--color-text-muted)]">No tasks yet.</div>
+            }
+        </div>
+    </div>
+</div>
+

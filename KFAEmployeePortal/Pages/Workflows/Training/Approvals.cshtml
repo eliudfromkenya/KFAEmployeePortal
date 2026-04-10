@@ -1,0 +1,54 @@
+@page
+@model KFAEmployeePortal.Pages.Workflows.Training.ApprovalsModel
+@{
+    ViewData["Title"] = "Training approvals";
+}
+
+<div class="space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Training approvals</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Approve or reject pending training requests.</div>
+        </div>
+        <a asp-page="/Workflows/Training/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Pending</div>
+        <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="text-left text-xs uppercase tracking-wide text-[color:var(--color-text-muted)]">
+                    <tr>
+                        <th class="py-2 pr-4">Course</th>
+                        <th class="py-2 pr-4">Dates</th>
+                        <th class="py-2 pr-4">Requester</th>
+                        <th class="py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[color:var(--color-border)]">
+                    @foreach (var r in Model.Pending)
+                    {
+                        <tr>
+                            <td class="py-3 pr-4">@r.CourseName</td>
+                            <td class="py-3 pr-4">@r.StartDate..@r.EndDate</td>
+                            <td class="py-3 pr-4">@r.RequesterUserName</td>
+                            <td class="py-3">
+                                <form method="post" class="flex flex-wrap gap-2">
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button type="submit" formaction="?handler=Approve" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-3 py-2 text-xs font-medium text-white hover:bg-[color:var(--accent-700)]">Approve</button>
+                                    <input name="reason" placeholder="Rejection reason" class="kfa-focus w-56 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-xs" />
+                                    <button type="submit" formaction="?handler=Reject" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-xs hover:bg-[color:var(--color-surface-2)]">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!Model.Pending.Any())
+            {
+                <div class="mt-3 text-sm text-[color:var(--color-text-muted)]">No pending approvals.</div>
+            }
+        </div>
+    </div>
+</div>
+

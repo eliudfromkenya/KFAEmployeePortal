@@ -1,0 +1,70 @@
+@page
+@model KFAEmployeePortal.Pages.Admin.AnnouncementsModel
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<div class="space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Announcements</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Publish and review announcements.</div>
+        </div>
+        <a asp-page="/Admin/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Publish</div>
+        <div asp-validation-summary="ModelOnly" class="mt-3 text-sm text-[color:var(--danger-500)]"></div>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Title</label>
+                <input asp-for="Input.Title" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Audience role (optional)</label>
+                <select asp-for="Input.AudienceRole" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm">
+                    <option value="">All</option>
+                    <option value="Employee">Employee</option>
+                    <option value="Supervisor">Supervisor</option>
+                    <option value="HROfficer">HROfficer</option>
+                    <option value="HRManager">HRManager</option>
+                    <option value="PayrollOfficer">PayrollOfficer</option>
+                    <option value="TrainingCoordinator">TrainingCoordinator</option>
+                    <option value="Auditor">Auditor</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Executive">Executive</option>
+                </select>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Body</label>
+                <textarea asp-for="Input.Body" rows="5" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></textarea>
+            </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Publish</button>
+        </div>
+    </form>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Recent</div>
+        <div class="mt-4 space-y-3">
+            @foreach (var a in Model.All)
+            {
+                <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-bg)] p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="text-sm font-medium">@a.Title</div>
+                        <div class="text-xs text-[color:var(--color-text-muted)]">@a.PublishedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+                    </div>
+                    <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Audience: @(a.AudienceRole ?? "All")</div>
+                    <div class="mt-2 text-sm text-[color:var(--color-text-muted)]">@a.Body</div>
+                </div>
+            }
+            @if (!Model.All.Any())
+            {
+                <div class="text-sm text-[color:var(--color-text-muted)]">No announcements.</div>
+            }
+        </div>
+    </div>
+</div>
+

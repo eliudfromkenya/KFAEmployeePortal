@@ -1,0 +1,53 @@
+@page
+@model KFAEmployeePortal.Pages.Workflows.Transfers.IndexModel
+@{
+    ViewData["Title"] = "Transfers";
+}
+
+<div class="space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Transfers</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Request employee transfers and track approvals.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a asp-page="/Workflows/Transfers/Request" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">New request</a>
+            @if (User.IsInRole("HROfficer") || User.IsInRole("HRManager") || User.IsInRole("Administrator"))
+            {
+                <a asp-page="/Workflows/Transfers/Approvals" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Approvals</a>
+            }
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">My requests</div>
+        <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="text-left text-xs uppercase tracking-wide text-[color:var(--color-text-muted)]">
+                    <tr>
+                        <th class="py-2 pr-4">Effective</th>
+                        <th class="py-2 pr-4">From</th>
+                        <th class="py-2 pr-4">To</th>
+                        <th class="py-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[color:var(--color-border)]">
+                    @foreach (var r in Model.Mine)
+                    {
+                        <tr>
+                            <td class="py-3 pr-4">@r.EffectiveDate</td>
+                            <td class="py-3 pr-4">@Model.ResolveOrg(r.FromOrganizationUnitId)</td>
+                            <td class="py-3 pr-4">@Model.ResolveOrg(r.ToOrganizationUnitId)</td>
+                            <td class="py-3">@r.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!Model.Mine.Any())
+            {
+                <div class="mt-3 text-sm text-[color:var(--color-text-muted)]">No transfer requests.</div>
+            }
+        </div>
+    </div>
+</div>
+

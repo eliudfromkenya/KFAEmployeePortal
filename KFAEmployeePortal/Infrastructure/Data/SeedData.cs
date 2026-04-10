@@ -1,4 +1,5 @@
 using KFAEmployeePortal.Infrastructure.Identity;
+using KFAEmployeePortal.Domain.Announcements;
 using KFAEmployeePortal.Domain.Leave;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -66,6 +67,20 @@ public static class SeedData
             db.LeaveTypes.Add(new LeaveType(Guid.NewGuid(), "Sick Leave", 14));
             db.LeaveTypes.Add(new LeaveType(Guid.NewGuid(), "Maternity Leave", 90));
             db.LeaveTypes.Add(new LeaveType(Guid.NewGuid(), "Paternity Leave", 14));
+            await db.SaveChangesAsync();
+        }
+
+        if (!await db.Announcements.AnyAsync())
+        {
+            db.Announcements.Add(
+                new Announcement(
+                    id: Guid.NewGuid(),
+                    title: "Welcome to KFA Employee Portal",
+                    body: "This is a seeded announcement. HR can publish announcements from the Administration area.",
+                    audienceRole: null,
+                    publishedAtUtc: DateTime.UtcNow
+                )
+            );
             await db.SaveChangesAsync();
         }
     }

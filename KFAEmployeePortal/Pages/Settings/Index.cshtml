@@ -14,28 +14,28 @@
         <div>
             <div class="text-sm font-medium">Theme</div>
             <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.toggleTheme()">Toggle light/dark</button>
+                <button id="kfa-theme-toggle-settings" type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Toggle light/dark</button>
             </div>
         </div>
 
         <div>
             <div class="text-sm font-medium">Accent palette</div>
             <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-blue')">
+                <button type="button" data-kfa-accent="accent-blue" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
                     <span>Sky blue → Royal blue</span>
-                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#38bdf8,#0369a1);"></span>
+                    <span class="kfa-accent-swatch kfa-accent-swatch-blue h-3 w-12 rounded-full"></span>
                 </button>
-                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-green')">
+                <button type="button" data-kfa-accent="accent-green" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
                     <span>Light green → Olive green</span>
-                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#86efac,#15803d);"></span>
+                    <span class="kfa-accent-swatch kfa-accent-swatch-green h-3 w-12 rounded-full"></span>
                 </button>
-                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-purple')">
+                <button type="button" data-kfa-accent="accent-purple" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
                     <span>Purple</span>
-                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#c4b5fd,#6d28d9);"></span>
+                    <span class="kfa-accent-swatch kfa-accent-swatch-purple h-3 w-12 rounded-full"></span>
                 </button>
-                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-red')">
+                <button type="button" data-kfa-accent="accent-red" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]">
                     <span>Red</span>
-                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#fca5a5,#b91c1c);"></span>
+                    <span class="kfa-accent-swatch kfa-accent-swatch-red h-3 w-12 rounded-full"></span>
                 </button>
             </div>
             <div class="mt-3 text-xs text-[color:var(--color-text-muted)]">Background surfaces use smoke white in light mode and deep slate in dark mode.</div>

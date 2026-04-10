@@ -1,0 +1,33 @@
+@page
+@using KFAEmployeePortal.Application.Authorization
+@model KFAEmployeePortal.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Administration";
+}
+
+<div class="space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Administration</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Master data, announcements, tasks, and access control.</div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a asp-page="/Admin/MasterData/OrganizationUnits" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Master data</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Organization units, positions, grades</div>
+        </a>
+        <a asp-page="/Admin/Roles/Index" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Roles</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Assign roles to users</div>
+        </a>
+        <a asp-page="/Admin/Announcements" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Announcements</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Publish HR circulars</div>
+        </a>
+        <a asp-page="/Admin/Tasks" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Tasks</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Assign and track tasks</div>
+        </a>
+    </div>
+</div>
+

@@ -38,11 +38,14 @@
                         <input asp-for="Input.RememberMe" type="checkbox" class="h-4 w-4 rounded border-[color:var(--color-border)]" />
                         Remember me
                     </label>
-                    <button type="button" class="text-sm text-[color:var(--accent-600)] hover:underline" onclick="window.kfaTheme.toggleTheme()">Theme</button>
+                    <button id="kfa-theme-toggle-login" type="button" class="text-sm text-[color:var(--accent-600)] hover:underline">Theme</button>
                 </div>
                 <button type="submit" class="kfa-focus w-full rounded-lg bg-[color:var(--accent-600)] px-3 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">
                     Sign in
                 </button>
+                <div class="text-sm text-center">
+                    <a asp-page="/Account/ForgotPassword" class="text-[color:var(--accent-600)] hover:underline">Forgot password?</a>
+                </div>
             </form>
         </div>
     </div>

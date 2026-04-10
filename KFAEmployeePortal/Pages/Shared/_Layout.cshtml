@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
     <meta charset="utf-8" />
@@ -8,6 +8,18 @@
     <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
 </head>
 <body class="h-full bg-[color:var(--color-bg)] text-[color:var(--color-text)]">
+@{
+    var path = Context.Request.Path;
+    var isDashboard = path == "/" || path.StartsWithSegments("/Index");
+    var isWorkflows = path.StartsWithSegments("/Workflows");
+    var isEmployees = path.StartsWithSegments("/Employees");
+    var isDocuments = path.StartsWithSegments("/Documents");
+    var isReports = path.StartsWithSegments("/Reports");
+    var isSettings = path.StartsWithSegments("/Settings");
+    var isAdmin = path.StartsWithSegments("/Admin");
+    var navBase = "block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]";
+    var navActive = "bg-[color:var(--color-surface-2)] font-medium";
+}
     <div class="min-h-full">
         <div class="flex min-h-screen">
             <aside class="hidden lg:flex lg:w-72 lg:flex-col border-r border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
@@ -16,12 +28,16 @@
                     <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Secure HR self-service and workflows</div>
                 </div>
                 <nav class="px-3 pb-6 space-y-1">
-                    <a asp-page="/Index" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Dashboard</a>
-                    <a asp-page="/Employees/Index" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Employees</a>
-                    <a asp-page="/Workflows/Leave/Index" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Leave</a>
-                    <a asp-page="/Documents/Index" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Documents</a>
-                    <a asp-page="/Reports/AuditLogs" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Audit Logs</a>
-                    <a asp-page="/Settings/Index" class="block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Settings</a>
+                    <a asp-page="/Index" class="@(navBase + (isDashboard ? " " + navActive : ""))">Dashboard</a>
+                    <a asp-page="/Workflows/Index" class="@(navBase + (isWorkflows ? " " + navActive : ""))">Workflows</a>
+                    <a asp-page="/Employees/Index" class="@(navBase + (isEmployees ? " " + navActive : ""))">Employees</a>
+                    <a asp-page="/Documents/Index" class="@(navBase + (isDocuments ? " " + navActive : ""))">Documents</a>
+                    <a asp-page="/Reports/Index" class="@(navBase + (isReports ? " " + navActive : ""))">Reports</a>
+                    <a asp-page="/Settings/Index" class="@(navBase + (isSettings ? " " + navActive : ""))">Settings</a>
+                    @if (User.IsInRole("Administrator") || User.IsInRole("HROfficer") || User.IsInRole("HRManager"))
+                    {
+                        <a asp-page="/Admin/Index" class="@(navBase + (isAdmin ? " " + navActive : ""))">Administration</a>
+                    }
                 </nav>
             </aside>
 
@@ -36,7 +52,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.toggleTheme()">Theme</button>
+                            <button id="kfa-theme-toggle" type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Theme</button>
                             <div class="relative">
                                 <span class="text-sm text-[color:var(--color-text-muted)]">@User.Identity?.Name</span>
                                 <a asp-page="/Account/Logout" class="ml-3 text-sm text-[color:var(--accent-600)] hover:underline">Sign out</a>

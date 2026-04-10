@@ -36,4 +36,65 @@
             <div class="mt-4"><a asp-page="/Workflows/Leave/Approvals" class="text-sm text-[color:var(--accent-600)] hover:underline">Review approvals</a></div>
         </div>
     </div>
+
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-sm font-medium">My tasks</div>
+                    <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Assigned tasks and due dates</div>
+                </div>
+                <a asp-page="/Admin/Tasks" class="text-sm text-[color:var(--accent-600)] hover:underline">Manage</a>
+            </div>
+
+            <div class="mt-4 space-y-3">
+                @if (!Model.MyTasks.Any())
+                {
+                    <div class="text-sm text-[color:var(--color-text-muted)]">No tasks assigned.</div>
+                }
+                else
+                {
+                    foreach (var t in Model.MyTasks)
+                    {
+                        <div class="flex items-start justify-between gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-bg)] p-4">
+                            <div>
+                                <div class="text-sm font-medium">@t.Title</div>
+                                <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Status: @t.Status @if (t.DueDate.HasValue) { <span>· Due: @t.DueDate</span> }</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-sm font-medium">Announcements</div>
+                    <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Latest HR circulars and notices</div>
+                </div>
+                <a asp-page="/Admin/Announcements" class="text-sm text-[color:var(--accent-600)] hover:underline">Publish</a>
+            </div>
+
+            <div class="mt-4 space-y-3">
+                @if (!Model.LatestAnnouncements.Any())
+                {
+                    <div class="text-sm text-[color:var(--color-text-muted)]">No announcements.</div>
+                }
+                else
+                {
+                    foreach (var a in Model.LatestAnnouncements)
+                    {
+                        <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-bg)] p-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="text-sm font-medium">@a.Title</div>
+                                <div class="text-xs text-[color:var(--color-text-muted)]">@a.PublishedAtUtc.ToLocalTime().ToString("yyyy-MM-dd")</div>
+                            </div>
+                            <div class="mt-2 text-sm text-[color:var(--color-text-muted)]">@a.Body</div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
 </div>

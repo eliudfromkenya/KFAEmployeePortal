@@ -1,0 +1,17 @@
+@page
+@model KFAEmployeePortal.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Sign out";
+}
+
+<div class="max-w-xl">
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-lg font-semibold">Sign out</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">You are about to sign out of the portal.</div>
+        <form method="post" class="mt-6 flex gap-3">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Sign out</button>
+            <a asp-page="/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Cancel</a>
+        </form>
+    </div>
+</div>
+

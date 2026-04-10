@@ -1,0 +1,47 @@
+@page
+@model KFAEmployeePortal.Pages.Workflows.Contracts.CreateModel
+@{
+    ViewData["Title"] = "New contract";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">New contract</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Record contract terms and expiry.</div>
+        </div>
+        <a asp-page="/Workflows/Contracts/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div asp-validation-summary="ModelOnly" class="text-sm text-[color:var(--danger-500)]"></div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Employee</label>
+                <select asp-for="Input.EmployeeId" asp-items="Model.EmployeeOptions" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></select>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Title</label>
+                <input asp-for="Input.Title" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Start date</label>
+                <input asp-for="Input.StartDate" type="date" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">End date</label>
+                <input asp-for="Input.EndDate" type="date" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Notes</label>
+                <textarea asp-for="Input.Notes" rows="4" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Create</button>
+        </div>
+    </form>
+</div>
+

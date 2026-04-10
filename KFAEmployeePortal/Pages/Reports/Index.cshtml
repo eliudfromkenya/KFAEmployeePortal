@@ -1,0 +1,24 @@
+@page
+@model KFAEmployeePortal.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Reports</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Operational reporting and audit trails.</div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a asp-page="/Reports/Headcount" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Headcount</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Summary by employment type</div>
+        </a>
+        <a asp-page="/Reports/AuditLogs" class="kfa-focus rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 hover:bg-[color:var(--color-surface-2)]">
+            <div class="text-sm font-medium">Audit logs</div>
+            <div class="mt-1 text-xs text-[color:var(--color-text-muted)]">Actions, approvals, downloads</div>
+        </a>
+    </div>
+</div>
+

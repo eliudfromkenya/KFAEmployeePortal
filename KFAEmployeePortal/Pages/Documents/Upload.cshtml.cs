@@ -41,6 +41,25 @@ public sealed class UploadModel : PageModel
             return Page();
         }
 
+        var maxBytes = 15L * 1024 * 1024;
+        if (Input.File.Length <= 0 || Input.File.Length > maxBytes)
+        {
+            ModelState.AddModelError(string.Empty, "File size must be between 1 byte and 15 MB.");
+            return Page();
+        }
+
+        var ext = Path.GetExtension(Input.File.FileName).ToLowerInvariant();
+        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg", ".txt"
+        };
+
+        if (!allowed.Contains(ext))
+        {
+            ModelState.AddModelError(string.Empty, "File type is not allowed.");
+            return Page();
+        }
+
         await using var stream = Input.File.OpenReadStream();
         var record = await documents.UploadAsync(
             new DocumentUploadRequest(

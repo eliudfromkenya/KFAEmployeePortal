@@ -19,5 +19,12 @@ public sealed class OrganizationUnit : BaseEntity
     public OrganizationUnitType Type { get; private set; }
     public string Name { get; private set; }
     public Guid? ParentId { get; private set; }
+
+    public void Update(OrganizationUnitType type, string name, Guid? parentId)
+    {
+        Type = type;
+        Name = name;
+        ParentId = parentId;
+    }
 }
 
