@@ -1,0 +1,47 @@
+@page
+@model KFAEmployeePortal.Pages.Workflows.Leave.ApplyModel
+@{
+    ViewData["Title"] = "Apply leave";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Apply for leave</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Submit a request for supervisor and HR approvals.</div>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div asp-validation-summary="ModelOnly" class="text-sm text-[color:var(--danger-500)]"></div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Employee</label>
+                <select asp-for="Input.EmployeeId" asp-items="Model.EmployeeOptions" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></select>
+                <span asp-validation-for="Input.EmployeeId" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Leave type</label>
+                <select asp-for="Input.LeaveTypeId" asp-items="Model.LeaveTypes" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></select>
+                <span asp-validation-for="Input.LeaveTypeId" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Start date</label>
+                <input asp-for="Input.StartDate" type="date" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                <span asp-validation-for="Input.StartDate" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">End date</label>
+                <input asp-for="Input.EndDate" type="date" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                <span asp-validation-for="Input.EndDate" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Notes (optional)</label>
+                <textarea asp-for="Input.Notes" rows="3" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></textarea>
+            </div>
+        </div>
+        <div class="mt-6 flex gap-3">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Submit</button>
+            <a asp-page="/Workflows/Leave/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Cancel</a>
+        </div>
+    </form>
+</div>
+

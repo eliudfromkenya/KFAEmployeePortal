@@ -1,0 +1,30 @@
+@page
+@model KFAEmployeePortal.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access denied - KFA Employee Portal</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body class="h-full bg-[color:var(--color-bg)] text-[color:var(--color-text)]">
+    <div class="min-h-full flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-lg rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8">
+            <div class="text-lg font-semibold">Access denied</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">You don’t have permission to view this page.</div>
+            <div class="mt-6 flex gap-3">
+                <a asp-page="/Index" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Go to dashboard</a>
+                <a asp-page="/Account/Logout" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Sign out</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

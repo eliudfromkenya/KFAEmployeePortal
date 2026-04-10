@@ -1,0 +1,59 @@
+@page
+@model KFAEmployeePortal.Pages.Documents.IndexModel
+@{
+    ViewData["Title"] = "Documents";
+}
+
+<div class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Documents</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Secure employee file library with controlled downloads.</div>
+        </div>
+        <a asp-page="/Documents/Upload" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Upload</a>
+    </div>
+
+    <form method="get" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="flex-1">
+                <label class="block text-sm font-medium">Employee</label>
+                <select asp-for="EmployeeId" asp-items="Model.EmployeeOptions" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm"></select>
+            </div>
+            <button type="submit" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Load</button>
+        </div>
+    </form>
+
+    @if (Model.EmployeeId != Guid.Empty)
+    {
+        <div class="overflow-hidden rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-[color:var(--color-surface-2)] text-left text-xs uppercase tracking-wide text-[color:var(--color-text-muted)]">
+                    <tr>
+                        <th class="px-4 py-3">File</th>
+                        <th class="px-4 py-3">Category</th>
+                        <th class="px-4 py-3">Confidentiality</th>
+                        <th class="px-4 py-3">Uploaded</th>
+                        <th class="px-4 py-3"></th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[color:var(--color-border)]">
+                    @foreach (var d in Model.Documents)
+                    {
+                        <tr class="hover:bg-[color:var(--color-surface-2)]">
+                            <td class="px-4 py-3 font-medium">@d.OriginalFileName</td>
+                            <td class="px-4 py-3">@d.Category</td>
+                            <td class="px-4 py-3">@d.ConfidentialityLevel</td>
+                            <td class="px-4 py-3 text-[color:var(--color-text-muted)]">@d.CreatedAtUtc.ToString("u")</td>
+                            <td class="px-4 py-3 text-right">
+                                <a asp-page="/Documents/Download" asp-route-id="@d.Id" class="text-[color:var(--accent-600)] hover:underline">Download</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+

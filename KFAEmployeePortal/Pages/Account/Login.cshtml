@@ -1,0 +1,52 @@
+@page
+@model KFAEmployeePortal.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in - KFA Employee Portal</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body class="h-full bg-[color:var(--color-bg)] text-[color:var(--color-text)]">
+    <div class="min-h-full flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-sm">
+            <div class="px-8 pt-8">
+                <div class="text-lg font-semibold">KFA Employee Portal</div>
+                <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Sign in to continue</div>
+            </div>
+            <form method="post" class="px-8 pb-8 pt-6 space-y-4">
+                <div asp-validation-summary="ModelOnly" class="text-sm text-[color:var(--danger-500)]"></div>
+                <div>
+                    <label class="block text-sm font-medium">Username</label>
+                    <input asp-for="Input.UserName" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                    <span asp-validation-for="Input.UserName" class="text-xs text-[color:var(--danger-500)]"></span>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Password</label>
+                    <input asp-for="Input.Password" type="password" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                    <span asp-validation-for="Input.Password" class="text-xs text-[color:var(--danger-500)]"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm text-[color:var(--color-text-muted)]">
+                        <input asp-for="Input.RememberMe" type="checkbox" class="h-4 w-4 rounded border-[color:var(--color-border)]" />
+                        Remember me
+                    </label>
+                    <button type="button" class="text-sm text-[color:var(--accent-600)] hover:underline" onclick="window.kfaTheme.toggleTheme()">Theme</button>
+                </div>
+                <button type="submit" class="kfa-focus w-full rounded-lg bg-[color:var(--accent-600)] px-3 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">
+                    Sign in
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
+

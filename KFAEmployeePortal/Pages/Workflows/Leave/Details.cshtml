@@ -1,0 +1,51 @@
+@page "{id:guid}"
+@model KFAEmployeePortal.Pages.Workflows.Leave.DetailsModel
+@{
+    ViewData["Title"] = "Leave request";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">@Model.Application.LeaveTypeName</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">@Model.Application.StartDate - @Model.Application.EndDate · Status: <span class="font-medium text-[color:var(--color-text)]">@Model.Application.Status</span></div>
+        </div>
+        <a asp-page="/Workflows/Leave/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 space-y-4">
+        <div class="text-sm font-medium">Details</div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
+            <div class="text-[color:var(--color-text-muted)]">Requester</div>
+            <div>@Model.Application.RequesterUserName</div>
+            <div class="text-[color:var(--color-text-muted)]">Notes</div>
+            <div>@Model.Application.Notes</div>
+        </div>
+
+        @if (Model.CanApproveSupervisor)
+        {
+            <form method="post" asp-page-handler="SupervisorApprove" class="flex gap-3">
+                <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Approve as supervisor</button>
+            </form>
+        }
+
+        @if (Model.CanApproveHr)
+        {
+            <form method="post" asp-page-handler="HrApprove" class="flex gap-3">
+                <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Approve as HR</button>
+            </form>
+        }
+
+        @if (Model.CanReject)
+        {
+            <form method="post" asp-page-handler="Reject" class="space-y-3">
+                <div>
+                    <label class="block text-sm font-medium">Rejection reason</label>
+                    <input asp-for="RejectReason" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                </div>
+                <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--danger-500)] px-4 py-2 text-sm font-medium text-white hover:opacity-90">Reject</button>
+            </form>
+        }
+    </div>
+</div>
+

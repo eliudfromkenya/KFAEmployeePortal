@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="space-y-6">
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="flex items-start justify-between gap-6">
+            <div>
+                <div class="text-lg font-semibold">Welcome back</div>
+                <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Use quick actions to manage employees, leave and documents.</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a asp-page="/Employees/Create" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">New employee</a>
+                <a asp-page="/Workflows/Leave/Apply" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Apply leave</a>
+                <a asp-page="/Documents/Upload" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Upload document</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+            <div class="text-sm text-[color:var(--color-text-muted)]">Employees</div>
+            <div class="mt-2 text-2xl font-semibold">@Model.EmployeeCount</div>
+            <div class="mt-4"><a asp-page="/Employees/Index" class="text-sm text-[color:var(--accent-600)] hover:underline">View directory</a></div>
+        </div>
+        <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+            <div class="text-sm text-[color:var(--color-text-muted)]">My leave requests</div>
+            <div class="mt-2 text-2xl font-semibold">@Model.MyLeaveCount</div>
+            <div class="mt-4"><a asp-page="/Workflows/Leave/Index" class="text-sm text-[color:var(--accent-600)] hover:underline">Open leave module</a></div>
+        </div>
+        <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+            <div class="text-sm text-[color:var(--color-text-muted)]">Pending approvals</div>
+            <div class="mt-2 text-2xl font-semibold">@Model.PendingApprovalsCount</div>
+            <div class="mt-4"><a asp-page="/Workflows/Leave/Approvals" class="text-sm text-[color:var(--accent-600)] hover:underline">Review approvals</a></div>
+        </div>
+    </div>
+</div>

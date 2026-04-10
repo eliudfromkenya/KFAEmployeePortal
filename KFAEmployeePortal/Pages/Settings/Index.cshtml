@@ -1,0 +1,45 @@
+@page
+@model KFAEmployeePortal.Pages.Settings.IndexModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Preferences</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Theme and accent palette.</div>
+    </div>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 space-y-6">
+        <div>
+            <div class="text-sm font-medium">Theme</div>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.toggleTheme()">Toggle light/dark</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="text-sm font-medium">Accent palette</div>
+            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-blue')">
+                    <span>Sky blue → Royal blue</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#38bdf8,#0369a1);"></span>
+                </button>
+                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-green')">
+                    <span>Light green → Olive green</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#86efac,#15803d);"></span>
+                </button>
+                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-purple')">
+                    <span>Purple</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#c4b5fd,#6d28d9);"></span>
+                </button>
+                <button type="button" class="kfa-focus flex items-center justify-between rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3 text-sm hover:bg-[color:var(--color-surface-2)]" onclick="window.kfaTheme.setAccent('accent-red')">
+                    <span>Red</span>
+                    <span class="h-3 w-12 rounded-full" style="background: linear-gradient(90deg,#fca5a5,#b91c1c);"></span>
+                </button>
+            </div>
+            <div class="mt-3 text-xs text-[color:var(--color-text-muted)]">Background surfaces use smoke white in light mode and deep slate in dark mode.</div>
+        </div>
+    </div>
+</div>
+

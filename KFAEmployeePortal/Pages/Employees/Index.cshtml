@@ -1,0 +1,59 @@
+@page
+@using KFAEmployeePortal.Application.Authorization
+@model KFAEmployeePortal.Pages.Employees.IndexModel
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">Employee directory</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Search by payroll number or name.</div>
+        </div>
+        @if (User.IsInRole("HROfficer") || User.IsInRole("HRManager") || User.IsInRole("Administrator"))
+        {
+            <a asp-page="/Employees/Create" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">New employee</a>
+        }
+    </div>
+
+    <form method="get" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div class="flex-1">
+                <input asp-for="Search" placeholder="Search employees…" class="kfa-focus w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <button type="submit" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Search</button>
+        </div>
+    </form>
+
+    <div class="overflow-hidden rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-[color:var(--color-surface-2)] text-left text-xs uppercase tracking-wide text-[color:var(--color-text-muted)]">
+                <tr>
+                    <th class="px-4 py-3">Payroll No</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Employment</th>
+                    <th class="px-4 py-3">Contact</th>
+                    <th class="px-4 py-3"></th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-[color:var(--color-border)]">
+                @foreach (var e in Model.Employees)
+                {
+                    <tr class="hover:bg-[color:var(--color-surface-2)]">
+                        <td class="px-4 py-3 font-medium">@e.PayrollNo</td>
+                        <td class="px-4 py-3">@e.FullName</td>
+                        <td class="px-4 py-3">@e.EmploymentType</td>
+                        <td class="px-4 py-3 text-[color:var(--color-text-muted)]">@e.Email @e.Phone</td>
+                        <td class="px-4 py-3 text-right">
+                            <a asp-page="/Employees/Details" asp-route-id="@e.Id" class="text-[color:var(--accent-600)] hover:underline">Open</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

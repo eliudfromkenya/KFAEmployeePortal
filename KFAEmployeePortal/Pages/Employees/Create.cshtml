@@ -1,0 +1,67 @@
+@page
+@using KFAEmployeePortal.Application.Authorization
+@model KFAEmployeePortal.Pages.Employees.CreateModel
+@{
+    ViewData["Title"] = "New employee";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div>
+        <div class="text-lg font-semibold">Create employee</div>
+        <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Capture employee bio-data and statutory identifiers.</div>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div asp-validation-summary="ModelOnly" class="text-sm text-[color:var(--danger-500)]"></div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-medium">Payroll No</label>
+                <input asp-for="Input.PayrollNo" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                <span asp-validation-for="Input.PayrollNo" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Full name</label>
+                <input asp-for="Input.FullName" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+                <span asp-validation-for="Input.FullName" class="text-xs text-[color:var(--danger-500)]"></span>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">National ID</label>
+                <input asp-for="Input.NationalId" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">KRA PIN</label>
+                <input asp-for="Input.KraPin" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">NSSF</label>
+                <input asp-for="Input.NssfNo" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">NHIF</label>
+                <input asp-for="Input.NhifNo" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Email</label>
+                <input asp-for="Input.Email" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Phone</label>
+                <input asp-for="Input.Phone" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-medium">Employment type</label>
+                <select asp-for="Input.EmploymentType" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm">
+                    <option value="Permanent">Permanent</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Casual">Casual</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+            <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Create</button>
+            <a asp-page="/Employees/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Cancel</a>
+        </div>
+    </form>
+</div>
+

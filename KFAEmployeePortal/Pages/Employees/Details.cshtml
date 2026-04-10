@@ -1,0 +1,66 @@
+@page "{id:guid}"
+@using KFAEmployeePortal.Application.Authorization
+@model KFAEmployeePortal.Pages.Employees.DetailsModel
+@{
+    ViewData["Title"] = "Employee profile";
+}
+
+<div class="max-w-3xl space-y-6">
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <div class="text-lg font-semibold">@Model.Employee.FullName</div>
+            <div class="mt-1 text-sm text-[color:var(--color-text-muted)]">Payroll No: <span class="font-medium text-[color:var(--color-text)]">@Model.Employee.PayrollNo</span></div>
+        </div>
+        <a asp-page="/Employees/Index" class="kfa-focus rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-2 text-sm hover:bg-[color:var(--color-surface-2)]">Back</a>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="flex items-center justify-between">
+            <div class="text-sm font-medium">Profile</div>
+            @if (User.IsInRole("HROfficer") || User.IsInRole("HRManager") || User.IsInRole("Administrator"))
+            {
+                <button type="submit" class="kfa-focus rounded-lg bg-[color:var(--accent-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--accent-700)]">Save</button>
+            }
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="mt-3 text-sm text-[color:var(--danger-500)]"></div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-medium">Full name</label>
+                <input asp-for="Input.FullName" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Employment type</label>
+                <select asp-for="Input.EmploymentType" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm">
+                    <option value="Permanent">Permanent</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Casual">Casual</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Email</label>
+                <input asp-for="Input.Email" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Phone</label>
+                <input asp-for="Input.Phone" class="kfa-focus mt-1 w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-3 py-2 text-sm" />
+            </div>
+        </div>
+    </form>
+
+    <div class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6">
+        <div class="text-sm font-medium">Identifiers</div>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
+            <div class="text-[color:var(--color-text-muted)]">National ID</div>
+            <div>@Model.Employee.NationalId</div>
+            <div class="text-[color:var(--color-text-muted)]">KRA PIN</div>
+            <div>@Model.Employee.KRAPin</div>
+            <div class="text-[color:var(--color-text-muted)]">NSSF</div>
+            <div>@Model.Employee.NSSFNo</div>
+            <div class="text-[color:var(--color-text-muted)]">NHIF</div>
+            <div>@Model.Employee.NHIFNo</div>
+        </div>
+    </div>
+</div>
+
